@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: bite_confidentiality_db
+    environment:
+      POSTGRES_DB: bite_db
+      POSTGRES_USER: bite_user
+      POSTGRES_PASSWORD: bite_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - bite_pgdata:/var/lib/postgresql/data
+
+volumes:
+  bite_pgdata:
